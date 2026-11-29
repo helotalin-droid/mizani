@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mizani">
+<title>Mizani</title>
+<style>
+:root{--bg:#181a17;--card:#222520;--in:#2b2f29;--acc:#687346;--txt:#f3f4f1;--mut:#9ea39b;--brd:#343831}
+*{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--txt);padding-bottom:90px;min-height:100vh}
+.hd{padding:16px 18px 10px;display:flex;justify-content:space-between;align-items:center}
+.hd h1{margin:0;font-size:22px;font-weight:800}.hd p{margin:0;font-size:11px;color:var(--mut)}
+.tpill{background:var(--card);border:1px solid var(--brd);padding:7px 13px;border-radius:20px;font-size:12px;font-weight:700;color:var(--txt);display:flex;align-items:center;gap:6px;cursor:pointer}
+.wrap{max-width:520px;margin:0 auto;padding:0 16px}
+.pg{display:none}.pg.act{display:block}
+.hero{background:linear-gradient(135deg,var(--acc),var(--card));border-radius:20px;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;border:1px solid rgba(255,255,255,.1)}
+.herol{background:#eeece4;color:#1c1e1a;border-radius:22px;padding:18px;text-align:center;margin-bottom:18px}
+.sh{display:flex;justify-content:space-between;align-items:center;margin:16px 0 10px}.sh h2{margin:0;font-size:16px;font-weight:800}
+.btn{border:none;border-radius:14px;padding:8px 14px;font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px;color:#fff}
+.bd{background:var(--card);border:1px solid var(--brd);color:var(--txt)}.ba{background:var(--acc)}
+.br{background:rgba(184,93,67,.2);color:#e88366;border:1px solid rgba(184,93,67,.4)}
+.be{background:rgba(196,163,90,.2);color:#e2c57d;border:1px solid rgba(196,163,90,.4)}
+.bs{padding:5px 10px;font-size:11px;border-radius:10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.cbox{border-radius:18px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;min-height:105px}
+.c1{background:linear-gradient(145deg,#a6523a,#7d3b28)}.c2{background:linear-gradient(145deg,#4b5d67,#35434b)}
+.c3{background:linear-gradient(145deg,#5d6a49,#434d34)}.c4{background:linear-gradient(145deg,#b38f3f,#876b2c)}
+.pbar{height:5px;background:rgba(0,0,0,.25);border-radius:5px;overflow:hidden;margin-top:6px}.pfill{height:100%;background:#fff}
+.card{background:var(--card);border:1px solid var(--brd);border-radius:20px;padding:14px;margin-bottom:12px}
+.titem{background:var(--in);border-radius:14px;padding:11px 13px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;border-right:4px solid #c4a35a}
+.bcard{background:var(--card);border:1px solid var(--brd);border-radius:18px;padding:14px;text-align:center}
+.bcard.res{border-color:var(--acc);background:linear-gradient(180deg,var(--in),var(--card))}
+.bplus{background:var(--acc);color:#fff;border:none;width:34px;height:28px;border-radius:10px;font-size:18px;font-weight:800;cursor:pointer}
+.erow{background:var(--card);border:1px solid var(--brd);border-radius:16px;padding:12px 14px;margin-bottom:9px;display:flex;justify-content:space-between;align-items:center}
+.dstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:var(--in);padding:10px;border-radius:14px;text-align:center;margin:10px 0}
+.mplus{background:var(--acc);color:#fff;border:none;width:23px;height:23px;border-radius:50%;font-size:15px;font-weight:800;cursor:pointer}
+.plog{background:rgba(0,0,0,.22);border-radius:12px;padding:9px 11px;margin-bottom:10px;font-size:11px}
+.pitem{padding:6px 0;border-bottom:1px dashed rgba(255,255,255,.08)}.pitem:last-child{border:none}
+.rbox{margin-top:4px;background:rgba(255,255,255,.05);border-right:3px solid #c4a35a;padding:5px 8px;border-radius:7px;white-space:pre-wrap;word-break:break-word}
+.pmgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.pmbtn{background:var(--in);border:1px solid var(--brd);color:var(--mut);padding:9px 5px;border-radius:12px;font-size:12px;font-weight:700;cursor:pointer}
+.pmbtn.act{background:var(--acc);color:#fff}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-height:300px;overflow-y:auto}
+.tbtn{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;border:1px solid var(--brd);background:var(--in);color:var(--txt);font-size:11px;font-weight:700;cursor:pointer}
+.nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--brd);display:flex;justify-content:space-around;padding:9px 6px 13px;z-index:999}
+.nbtn{background:none;border:none;color:var(--mut);font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;flex:1}
+.nbtn .ic{font-size:19px;padding:4px 13px;border-radius:13px}.nbtn.act{color:#fff}.nbtn.act .ic{background:var(--acc)}
+.mbk{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;justify-content:center;align-items:flex-end;z-index:2000}.mbk.op{display:flex}
+.msht{background:var(--card);width:100%;max-width:520px;border-radius:24px 24px 0 0;padding:20px;border-top:2px solid var(--acc);max-height:88vh;overflow-y:auto}
+.fg{margin-bottom:11px}.fg label{display:block;font-size:12px;color:var(--mut);margin-bottom:4px;font-weight:700}
+.fg input,.fg select,.fg textarea{width:100%;background:var(--in);border:1px solid var(--brd);color:#fff;padding:10px 12px;border-radius:13px;font-size:14px;outline:none}
+#lock-scr{position:fixed;inset:0;background:var(--bg);z-index:9999;display:none;flex-direction:column;justify-content:center;align-items:center;padding:24px;text-align:center}
+.lbox{background:var(--card);border:1px solid var(--brd);border-radius:24px;padding:26px 20px;width:100%;max-width:360px}
+.linput{width:100%;background:var(--in);border:1px solid var(--brd);color:#fff;padding:13px;border-radius:14px;font-size:20px;text-align:center;letter-spacing:4px;margin:14px 0 10px;outline:none}
+.search-bar{display:flex;align-items:center;gap:8px;background:var(--in);border:1px solid var(--brd);border-radius:16px;padding:8px 12px;margin-bottom:12px}
+.search-bar input{flex:1;background:none;border:none;color:var(--txt);font-size:13px;outline:none}
+.tbl-wrap{background:var(--card);border:1px solid var(--brd);border-radius:18px;overflow-x:auto;margin-bottom:14px}
+.mtbl{width:100%;border-collapse:collapse;font-size:12px;text-align:right}
+.mtbl th{background:var(--in);color:var(--mut);padding:10px 8px;font-weight:800;white-space:nowrap;border-bottom:1px solid var(--brd)}
+.mtbl td{padding:10px 8px;border-bottom:1px solid rgba(255,255,255,.05);vertical-align:middle}
+.mtbl tr:last-child td{border-bottom:none}
+.mtbl tr.hl-row{background:rgba(226,197,125,.16);outline:2px solid #e2c57d;outline-offset:-2px}
+.card.hl-card{border:2px solid #e2c57d;background:linear-gradient(145deg,rgba(226,197,125,.15),var(--card));box-shadow:0 0 15px rgba(226,197,125,.2)}
+.st-badge{padding:3px 7px;border-radius:8px;font-size:10px;font-weight:800;white-space:nowrap}
+.st-due{background:rgba(232,131,102,.2);color:#e88366}
+.st-paid{background:rgba(143,209,117,.2);color:#8fd175}
+.sync-pill{font-size:10px;padding:4px 9px;border-radius:12px;font-weight:800;background:rgba(143,209,117,.15);color:#8fd175;border:1px solid rgba(143,209,117,.3)}
+.gbtn{background:#fff;color:#1f1f1f;border:none;border-radius:14px;padding:10px 14px;font-size:13px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;width:100%}
+</style>
+</head>
+<body>
+<div id="lock-scr">
+  <div class="lbox">
+    <div style="font-size:42px;margin-bottom:6px">🔒</div>
+    <h2 style="margin:0;font-size:20px;font-weight:800">Mizani محمي</h2>
+    <p style="margin:6px 0 0;font-size:12px;color:var(--mut)">أدخل كلمة المرور للدخول إلى الميزانية</p>
+    <input type="password" id="linp" class="linput" placeholder="••••" onkeyup="if(event.key==='Enter')unlockApp()">
+    <div id="lerr" style="color:#e88366;font-size:12px;min-height:18px;margin-bottom:8px;font-weight:700"></div>
+    <button class="btn ba" style="width:100%;justify-content:center;padding:12px;font-size:14px" onclick="unlockApp()">🔓 فتح البرنامج</button>
+  </div>
+</div>
+
+<header class="hd">
+  <div style="display:flex;gap:6px;align-items:center">
+    <button class="tpill" onclick="openThemes()"><span id="tname">زيتوني دافئ</span> 🎨</button>
+    <button id="qlock-btn" class="tpill" style="display:none;padding:7px 10px" onclick="lockNow()" title="قفل البرنامج">🔒</button>
+  </div>
+  <div style="text-align:left">
+    <h1>Mizani <span id="sync-stat" class="sync-pill">☁️ جاري الربط...</span></h1>
+    <p id="user-email-lbl">مزامنة سحابية فورية</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <section id="p-home" class="pg act">
+    <div class="hero"><div><div style="font-size:12px;opacity:.85" id="t-net">المتبقي الصافي</div><div style="font-size:23px;font-weight:800" id="v-net">0 ر.س</div></div><button class="btn bd" onclick="openExp()">+ إضافة مصروف</button></div>
+    <div class="sh"><h2 id="t-cats">الأقسام والمصروفات</h2><button class="btn bd bs" onclick="editTitles()">⚙️ المسميات</button></div>
+    <div class="grid2" id="g-cats"></div>
+    <div class="sh"><h2 id="t-tasks">المهام والمواعيد القادمة</h2><button class="btn ba bs" onclick="openTask()">+ إضافة موعد</button></div>
+    <div class="card" id="g-tasks"></div>
+  </section>
+
+  <section id="p-bands" class="pg">
+    <div class="sh"><h2>سجل المصروفات والبنود</h2><div style="display:flex;gap:6px"><button class="btn bd bs" onclick="openBandsCfg()">⚙️ إعدادات البنود</button><button class="btn ba bs" onclick="openExp()">+ مصروف</button></div></div>
+    <div class="grid2" id="g-bands"></div>
+    <div class="sh"><h2>تفاصيل البنود المسجلة</h2></div>
+    <div id="g-exps"></div>
+  </section>
+
+  <section id="p-debts" class="pg">
+    <div class="grid2" style="margin-bottom:12px">
+      <div class="herol" style="margin-bottom:0;padding:13px">
+        <div style="font-size:11px;color:#5c6157;font-weight:700">إجمالي المبلغ لي (مستحقات)</div>
+        <div style="font-size:20px;font-weight:800;color:#2e7d32" id="v-dfor">0 ر.س</div>
+      </div>
+      <div class="herol" style="margin-bottom:0;padding:13px">
+        <div style="font-size:11px;color:#5c6157;font-weight:700">إجمالي المبلغ علي (ديون)</div>
+        <div style="font-size:20px;font-weight:800;color:#c62828" id="v-don">0 ر.س</div>
+      </div>
+    </div>
+
+    <div class="sh">
+      <h2>سجل الديون والحسابات</h2>
+      <div style="display:flex;gap:6px">
+        <button class="btn bd bs" id="btn-dview" onclick="toggleDebtView()">📋 عرض جدول</button>
+        <button class="btn ba bs" onclick="openDebt()">+ إضافة بند</button>
+      </div>
+    </div>
+
+    <div class="search-bar">
+      <span>🔍</span>
+      <input type="text" id="debt-search" placeholder="ابحث بالاسم... (مثال: أحمد)" oninput="draw()">
+      <button class="btn br bs" id="clear-search" style="display:none;padding:3px 8px" onclick="document.getElementById('debt-search').value='';draw()">مسح</button>
+    </div>
+
+    <div id="g-debts-tbl" class="tbl-wrap"></div>
+    <div id="g-debts"></div>
+  </section>
+
+  <section id="p-set" class="pg">
+    <div class="sh"><h2>☁️ الحساب والمزامنة السحابية</h2></div>
+    <div class="card" style="display:flex;flex-direction:column;gap:10px;font-size:12px">
+      <div style="display:flex;justify-content:space-between"><span>حالة الاتصال بالسحابة:</span><b id="cloud-info" style="color:#8fd175">متصل (att2026)</b></div>
+      <div id="auth-box">
+        <button class="gbtn" onclick="signInGoogle()">🔵 ربط وتسجيل الدخول بإيميل Google</button>
+      </div>
+      <button class="btn ba" style="justify-content:center" onclick="forcePushCloud()">⬆️ مزامنة ورفع بياناتي للسحابة الآن</button>
+    </div>
+
+    <div class="sh"><h2>🔒 الأمان وكلمة المرور</h2></div>
+    <div class="card" style="display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700">
+        <span>حالة قفل الدخول:</span>
+        <span id="pwd-stat" style="padding:3px 10px;border-radius:10px;font-size:11px">معطّل</span>
+      </div>
+      <div style="display:flex;gap:8px" id="pwd-btns"></div>
+    </div>
+
+    <div class="sh"><h2>⚙️ الإعدادات والثيمات (26 لوناً)</h2></div>
+    <div class="card" style="display:flex;flex-direction:column;gap:10px">
+      <button class="btn ba" style="justify-content:center" onclick="openThemes()">🎨 اختيار من 26 ثيماً جاهزاً</button>
+      <label class="btn bd" style="justify-content:center;cursor:pointer">🌈 دائرة الألوان الحرة <input type="color" style="width:24px;height:20px;border:none;background:none" onchange="setCustomAcc(this.value)"></label>
+      <button class="btn bd" style="justify-content:center" onclick="openBandsCfg()">⚙️ إعدادات مربعات البنود (إضافة / حذف / تسمية)</button>
+      <button class="btn bd" style="justify-content:center" onclick="editTitles()">✏️ تعديل عناوين الأقسام الرئيسية</button>
+      <button class="btn bd" style="justify-content:center" onclick="setBudget()">💰 تحديد إجمالي الراتب / الميزانية</button>
+      <button class="btn br" style="justify-content:center" onclick="resetDb()">🗑️ إعادة ضبط البيانات الافتراضية</button>
+    </div>
+  </section>
+</div>
+
+<nav class="nav">
+  <button class="nbtn act" onclick="go('home',this)"><span class="ic">🏠</span><span>الرئيسية</span></button>
+  <button class="nbtn" onclick="go('bands',this)"><span class="ic">💳</span><span>البنود</span></button>
+  <button class="nbtn" onclick="go('debts',this)"><span class="ic">🤝</span><span>الديون</span></button>
+  <button class="nbtn" onclick="go('set',this)"><span class="ic">⚙️</span><span>الإعدادات</span></button>
+</nav>
+
+<div class="mbk" id="m-pwd"><div class="msht">
+  <div class="sh" style="margin-top:0"><h3 id="mpwd-title">🔒 إعداد كلمة المرور</h3><button class="btn br bs" onclick="cm('m-pwd')">✖</button></div>
+  <input type="hidden" id="mpwd-mode">
+  <div class="fg" id="fg-oldpwd" style="display:none"><label>كلمة المرور الحالية</label><input type="password" id="oldpwd" placeholder="أدخل كلمة المرور الحالية"></div>
+  <div class="fg" id="fg-newpwd"><label>كلمة المرور الجديدة</label><input type="password" id="newpwd" placeholder="أدخل كلمة المرور الجديدة"></div>
+  <div class="fg" id="fg-confpwd"><label>تأكيد كلمة المرور الجديدة</label><input type="password" id="confpwd" placeholder="أعد كتابة كلمة المرور"></div>
+  <div id="mpwd-err" style="color:#e88366;font-size:12px;margin-bottom:8px;font-weight:700"></div>
+  <button class="btn ba" style="width:100%;justify-content:center;padding:11px" onclick="savePwdAction()">💾 حفظ التأكيد</button>
+</div></div>
+
+<div class="mbk" id="m-themes"><div class="msht"><div class="sh" style="margin-top:0"><h3>🎨 اختر ثيم التطبيق (26 لوناً)</h3><button class="btn br bs" onclick="cm('m-themes')">✖</button></div><div class="tgrid" id="g-themes"></div></div></div>
+<div class="mbk" id="m-task"><div class="msht"><div class="sh" style="margin-top:0"><h3>موعد / مهمة</h3><button class="btn br bs" onclick="cm('m-task')">✖</button></div><input type="hidden" id="tid"><div class="fg"><label>متى الموعد؟</label><input id="twhen" placeholder="اليوم • الساعة 5:00 م"></div><div class="fg"><label>التفاصيل</label><input id="ttitle" placeholder="سداد فاتورة الكهرباء"></div><button class="btn ba" style="width:100%;justify-content:center;padding:11px" onclick="saveTask()">💾 حفظ</button></div></div>
+<div class="mbk" id="m-exp"><div class="msht"><div class="sh" style="margin-top:0"><h3>تسجيل بند / مصروف</h3><button class="btn br bs" onclick="cm('m-exp')">✖</button></div><input type="hidden" id="eid"><div class="fg"><label>الاسم</label><input id="ename" placeholder="نت، قسط"></div><div class="fg"><label>المبلغ (ر.س)</label><input type="number" id="eamt"></div><div class="fg"><label>تصنيف البنود</label><select id="eband"></select></div><div class="fg"><label>قسم الرئيسية</label><select id="ecat"><option value="housing">السكن والإيجار</option><option value="bills">الفواتير والخدمات</option><option value="transport">المواصلات والوقود</option><option value="food">المطاعم والمقاهي</option></select></div><div class="fg"><label>التاريخ</label><input type="date" id="edate"></div><button class="btn ba" style="width:100%;justify-content:center;padding:11px" onclick="saveExp()">💾 حفظ</button></div></div>
+
+<div class="mbk" id="m-debt"><div class="msht">
+  <div class="sh" style="margin-top:0"><h3>بيانات الحساب / الدين</h3><button class="btn br bs" onclick="cm('m-debt')">✖</button></div>
+  <input type="hidden" id="did">
+  <div class="fg"><label>الاسم</label><input id="dname" placeholder="اسم الشخص"></div>
+  <div class="grid2" style="margin-bottom:0">
+    <div class="fg"><label>المبلغ علي (ر.س)</label><input type="number" id="don" placeholder="0"></div>
+    <div class="fg"><label>المبلغ لي (ر.س)</label><input type="number" id="dfor" placeholder="0"></div>
+  </div>
+  <div class="fg"><label>الحالة</label>
+    <select id="dstatus">
+      <option value="مستحق">مستحق</option>
+      <option value="مدفوع">مدفوع</option>
+    </select>
+  </div>
+  <div class="fg"><label>ملاحظات / الوصف</label><input id="dmeth" placeholder="حوالة بنكية، كاش، تفاصيل..."></div>
+  <div class="fg"><label>عدد الدفعات</label><input type="number" id="dinst" value="1"></div>
+  <div class="grid2" style="margin-bottom:0">
+    <div class="fg"><label>تاريخ الاتفاق</label><input type="date" id="dagree"></div>
+    <div class="fg"><label>تاريخ السداد</label><input type="date" id="ddue"></div>
+  </div>
+  <button class="btn ba" style="width:100%;justify-content:center;padding:11px" onclick="saveDebt()">💾 حفظ</button>
+</div></div>
+
+<div class="mbk" id="m-pay"><div class="msht"><div class="sh" style="margin-top:0"><h3>➕ إضافة دفعة سداد</h3><button class="btn br bs" onclick="cm('m-pay')">✖</button></div><input type="hidden" id="pdid"><input type="hidden" id="pmval" value="كاش"><div class="fg"><label>المبلغ المسدد الآن (ر.س)</label><input type="number" id="pamt" placeholder="400"></div><div class="fg"><label>طريقة السداد</label><div class="pmgrid"><button type="button" class="pmbtn act" id="pmb1" onclick="selPm('كاش',this)">💵 كاش</button><button type="button" class="pmbtn" id="pmb2" onclick="selPm('حوالة بنكية',this)">🏛️ حوالة بنكية</button><button type="button" class="pmbtn" id="pmb3" onclick="selPm('أخرى',this)">📦 أخرى</button></div></div><div class="fg" id="pdetg" style="display:none"><label id="pdetl">التفاصيل</label><textarea id="pdett" rows="3"></textarea></div><button class="btn ba" style="width:100%;justify-content:center;padding:11px" onclick="confirmPay()">✅ تأكيد السداد بوقت الجوال</button></div></div>
+<div class="mbk" id="m-bcfg"><div class="msht"><div class="sh" style="margin-top:0"><h3>⚙️ إعدادات البنود</h3><button class="btn br bs" onclick="cm('m-bcfg')">✖</button></div><div id="g-bcfg"></div><div style="display:flex;gap:8px;margin-top:12px"><button class="btn bd" style="flex:1;justify-content:center" onclick="addBcat()">+ إضافة مربع</button><button class="btn ba" style="flex:1;justify-content:center" onclick="saveBcfg()">💾 حفظ</button></div></div></div>
+<script type="module">
+import { initializeApp } from "https://gstatic.com";
+import { getDatabase, ref, set, onValue, off } from "https://gstatic.com";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://gstatic.com";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAwfksfJdyXLyMQactqzglx217IJUnF7W8",
+  authDomain: "://firebaseapp.com",
+  databaseURL: "https://firebaseio.com",
+  projectId: "att2026-9b3bb",
+  storageBucket: "att2026-9b3bb.firebasestorage.app",
+  messagingSenderId: "758299181528",
+  appId: "1:758299181528:web:54b5a36451b0d9d05b32ad"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+const auth = getAuth(app);
+const provider = new GoogleAuthProvider();
+
+let currentPath = 'mizani_user_data';
+let dataRef = ref(db, currentPath);
+
+function bindDatabase(path) {
+  off(dataRef);
+  currentPath = path;
+  dataRef = ref(db, currentPath);
+  onValue(dataRef, (snapshot) => {
+    const stEl = document.getElementById("sync-stat");
+    const cloudData = snapshot.val();
+    if (cloudData) {
+      window.S = Object.assign(window.S, cloudData);
+      if(!window.S.exps) window.S.exps = [];
+      if(!window.S.tasks) window.S.tasks = [];
+      if(!window.S.debts) window.S.debts = [];
+      window.S.debts.forEach(d => { if(!d.pays) d.pays = []; });
+      localStorage.setItem(window.K, JSON.stringify(window.S));
+      window.draw();
+      if(stEl) stEl.innerText = "☁️ متزامن";
+    } else {
+      window.pushToCloud(window.S);
+    }
+  }, () => {
+    const stEl = document.getElementById("sync-stat");
+    if(stEl) stEl.innerText = "⚠️ تحقق من القاعدة";
+  });
+}
+
+window.pushToCloud = function(stateObj) {
+  const stEl = document.getElementById("sync-stat");
+  if(stEl) stEl.innerText = "⏳ جاري الحفظ...";
+  set(dataRef, stateObj).then(() => {
+    if(stEl) stEl.innerText = "☁️ متزامن";
+  }).catch(() => {
+    if(stEl) stEl.innerText = "⚠️ وضع محلي";
+  });
+};
+
+window.forcePushCloud = function() {
+  window.pushToCloud(window.S);
+  alert("✅ تم رفع بياناتك الحالية إلى السحابة بنجاح!");
+};
+
+window.signInGoogle = function() {
+  signInWithPopup(auth, provider).catch(() => {
+    alert("ملاحظة: تأكد من تفعيل Google في قسم Authentication بمشروعك، حالياً التطبيق يعمل بالمزامنة السحابية المباشرة.");
+  });
+};
+
+window.signOutGoogle = function() {
+  signOut(auth);
+};
+
+onAuthStateChanged(auth, (user) => {
+  const box = document.getElementById("auth-box");
+  const lbl = document.getElementById("user-email-lbl");
+  if (user) {
+    if(lbl) lbl.innerText = user.email;
+    if(box) box.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;background:var(--in);padding:9px 12px;border-radius:12px"><span>📧 ${user.email}</span><button class="btn br bs" onclick="signOutGoogle()">خروج</button></div>`;
+    bindDatabase('users/' + user.uid);
+  } else {
+    if(lbl) lbl.innerText = "مزامنة سحابية فورية";
+    if(box) box.innerHTML = `<button class="gbtn" onclick="signInGoogle()">🔵 ربط وتسجيل الدخول بإيميل Google</button>`;
+    bindDatabase('mizani_user_data');
+  }
+});
+</script>
+
+<script>
+window.K="mizani_v6_ok";
+const TH=[
+{id:"t1",n:"زيتوني دافئ",bg:"#181a17",c:"#222520",i:"#2b2f29",a:"#687346",b:"#343831"},
+{id:"t2",n:"كحلي ملكي",bg:"#111622",c:"#192132",i:"#222c42",a:"#3b6cb7",b:"#2c3852"},
+{id:"t3",n:"ترابي طوبي",bg:"#1c1513",c:"#271e1b",i:"#332723",a:"#b85d43",b:"#42332e"},
+{id:"t4",n:"أخضر زمردي",bg:"#101c18",c:"#172822",i:"#1f362e",a:"#2e8b68",b:"#29453b"},
+{id:"t5",n:"بنفسجي داكن",bg:"#18131f",c:"#231c2e",i:"#2e253d",a:"#7c5295",b:"#3c304f"},
+{id:"t6",n:"فحمي وذهبي",bg:"#161616",c:"#212121",i:"#2c2c2c",a:"#b8923a",b:"#3a3a3a"},
+{id:"t7",n:"أزرق بترولي",bg:"#10191c",c:"#182529",i:"#213238",a:"#397d8c",b:"#2b4147"},
+{id:"t8",n:"عنابي فاخر",bg:"#1c1114",c:"#29191d",i:"#362126",a:"#a83b56",b:"#472b32"},
+{id:"t9",n:"قهوة محمصة",bg:"#1a1512",c:"#261f1a",i:"#332922",a:"#8c6239",b:"#42352c"},
+{id:"t10",n:"رمادي أردوازي",bg:"#14171a",c:"#1e2226",i:"#282e33",a:"#526d82",b:"#353c42"},
+{id:"t11",n:"تركواز عميق",bg:"#0f1c1c",c:"#162929",i:"#1e3636",a:"#2a9d8f",b:"#274545"},
+{id:"t12",n:"برتقالي محروق",bg:"#1c1410",c:"#291d17",i:"#36261e",a:"#d96b27",b:"#473227"},
+{id:"t13",n:"نيلي ليلي",bg:"#121321",c:"#1b1d30",i:"#242740",a:"#5c6bc0",b:"#303454"},
+{id:"t14",n:"أخضر غابات",bg:"#121a13",c:"#1b261c",i:"#243326",a:"#4a7c59",b:"#2f4232"},
+{id:"t15",n:"برونزي عتيق",bg:"#191612",c:"#26211b",i:"#332c24",a:"#9c7a44",b:"#42392f"},
+{id:"t16",n:"أرجواني ملكي",bg:"#1a111a",c:"#261926",i:"#332133",a:"#9b4dca",b:"#422b42"},
+{id:"t17",n:"سماوي داكن",bg:"#101820",c:"#182430",i:"#203040",a:"#3a86ff",b:"#2a3f54"},
+{id:"t18",n:"خردلي دافئ",bg:"#1a1811",c:"#262319",i:"#332f21",a:"#c4a35a",b:"#423d2b"},
+{id:"t19",n:"وردي دخاني",bg:"#1c1417",c:"#291d22",i:"#36262d",a:"#b56576",b:"#47323b"},
+{id:"t20",n:"ليموني داكن",bg:"#151a11",c:"#1f2619",i:"#293321",a:"#76963e",b:"#36422b"},
+{id:"t21",n:"فولاذي بارد",bg:"#131619",c:"#1c2126",i:"#252c33",a:"#607d8b",b:"#313a42"},
+{id:"t22",n:"نحاسي دافئ",bg:"#1c1412",c:"#291d1a",i:"#362622",a:"#c86d51",b:"#47322d"},
+{id:"t23",n:"أزرق ياقوتي",bg:"#0f1521",c:"#172030",i:"#1f2b40",a:"#2b59c3",b:"#293954"},
+{id:"t24",n:"عشبي هادئ",bg:"#141915",c:"#1e2620",i:"#28332b",a:"#588157",b:"#344238"},
+{id:"t25",n:"رمادي بلاتيني",bg:"#171718",c:"#222224",i:"#2d2d30",a:"#787880",b:"#3b3b40"},
+{id:"t26",n:"أسود ذهبي",bg:"#0d0d0d",c:"#171717",i:"#222222",a:"#d4af37",b:"#2e2e2e"}
+];
+window.S=JSON.parse(localStorage.getItem(window.K))||{
+  tid:"t1",cacc:"",bud:14000,pwd:"",pwdOn:false,dview:"table",
+  tit:{net:"المتبقي الصافي",cats:"الأقسام والمصروفات",tasks:"المهام والمواعيد القادمة"},
+  bcats:[{id:"b1",n:"الأساسية",ic:"🛒",r:0},{id:"b2",n:"الثانوية",ic:"🍴",r:0},{id:"b3",n:"الحرة",ic:"💳",r:0},{id:"b4",n:"التوفير (الاحتياطي)",ic:"🛡️",r:1}],
+  exps:[{id:1,n:"نت",a:400,b:"b1",c:"bills",d:"2026-11-27"},{id:2,n:"عبدالرحمن",a:300,b:"b2",c:"housing",d:"2026-11-26"},{id:3,n:"قسط امكان",a:892,b:"b1",c:"bills",d:"2026-11-27"},{id:4,n:"تمويل الاهلي",a:4284,b:"b1",c:"housing",d:"2026-11-26"}],
+  tasks:[{id:101,w:"اليوم • 05:00 م",t:"سداد فاتورة الكهرباء"},{id:102,w:"بعد يومين • 2026-11-29",t:"موعد صيانة السيارة"}],
+  debts:[
+    {id:201,n:"صالح فالح البلوي",m:"حوالة بنكية",on:0,tot:1950,st:"مستحق",ins:1,ag:"2026-11-01",du:"2026-11-27",pays:[]},
+    {id:202,n:"ابو وسيم",m:"حوالة بنكية",on:0,tot:3200,st:"مستحق",ins:2,ag:"2026-11-01",du:"2026-11-27",pays:[{a:400,m:"حوالة بنكية",det:"حوالة واردة 400 ر.س - مصرف الراجحي",dt:"2026-11-27 | 08:58 م"}]}
+  ]
+};
+if(typeof S.pwd==="undefined"){S.pwd="";S.pwdOn=false;}
+if(typeof S.dview==="undefined"){S.dview="table";}
+S.debts.forEach(d=>{if(typeof d.on==="undefined")d.on=0;if(typeof d.st==="undefined")d.st="مستحق";});
+
+function sv(){localStorage.setItem(window.K,JSON.stringify(S));if(window.pushToCloud)window.pushToCloud(S);draw();}
+function go(p,b){document.querySelectorAll(".pg").forEach(x=>x.classList.remove("act"));document.getElementById("p-"+p).classList.add("act");document.querySelectorAll(".nbtn").forEach(x=>x.classList.remove("act"));if(b)b.classList.add("act");}
+function om(id){document.getElementById(id).classList.add("op")}
+function cm(id){document.getElementById(id).classList.remove("op")}
+function toggleDebtView(){S.dview=S.dview==="table"?"cards":"table";sv();}
+
+function checkLockOnBoot(){if(S.pwdOn&&S.pwd){document.getElementById("lock-scr").style.display="flex";document.getElementById("linp").value="";document.getElementById("lerr").innerText="";}}
+function unlockApp(){const v=document.getElementById("linp").value;if(v===S.pwd){document.getElementById("lock-scr").style.display="none";document.getElementById("linp").value="";document.getElementById("lerr").innerText="";}else{document.getElementById("lerr").innerText="❌ كلمة المرور غير صحيحة";}}
+function lockNow(){if(S.pwdOn&&S.pwd){document.getElementById("lock-scr").style.display="flex";document.getElementById("linp").value="";document.getElementById("lerr").innerText="";}}
+function openPwdModal(mode){document.getElementById("mpwd-mode").value=mode;document.getElementById("oldpwd").value="";document.getElementById("newpwd").value="";document.getElementById("confpwd").value="";document.getElementById("mpwd-err").innerText="";const fOld=document.getElementById("fg-oldpwd"),fNew=document.getElementById("fg-newpwd"),fConf=document.getElementById("fg-confpwd"),ttl=document.getElementById("mpwd-title");if(mode==="set"){ttl.innerText="🔒 تفعيل وتعيين كلمة مرور";fOld.style.display=S.pwd?"block":"none";fNew.style.display="block";fConf.style.display="block";}else if(mode==="change"){ttl.innerText="✏️ تغيير كلمة المرور";fOld.style.display="block";fNew.style.display="block";fConf.style.display="block";}else if(mode==="disable"){ttl.innerText="🔓 تعطيل قفل كلمة المرور";fOld.style.display="block";fNew.style.display="none";fConf.style.display="none";}om("m-pwd");}
+function savePwdAction(){const mode=document.getElementById("mpwd-mode").value,oldV=document.getElementById("oldpwd").value,newV=document.getElementById("newpwd").value,confV=document.getElementById("confpwd").value,err=document.getElementById("mpwd-err");if(mode==="set"){if(S.pwd&&oldV!==S.pwd){err.innerText="❌ كلمة المرور السابقة غير صحيحة";return;}if(!newV.trim()){err.innerText="⚠️ يرجى إدخال كلمة مرور";return;}if(newV!==confV){err.innerText="❌ كلمتا المرور غير متطابقتين";return;}S.pwd=newV;S.pwdOn=true;}else if(mode==="change"){if(oldV!==S.pwd){err.innerText="❌ كلمة المرور الحالية غير صحيحة";return;}if(!newV.trim()){err.innerText="⚠️ يرجى إدخال كلمة مرور جديدة";return;}if(newV!==confV){err.innerText="❌ كلمتا المرور غير متطابقتين";return;}S.pwd=newV;S.pwdOn=true;}else if(mode==="disable"){if(oldV!==S.pwd){err.innerText="❌ كلمة المرور الحالية غير صحيحة";return;}S.pwdOn=false;S.pwd="";}cm("m-pwd");sv();}
+function renderPwdSettings(){const st=document.getElementById("pwd-stat"),bt=document.getElementById("pwd-btns"),ql=document.getElementById("qlock-btn");if(S.pwdOn&&S.pwd){st.innerText="مفعّل 🔒";st.style.background="rgba(143,209,117,.2)";st.style.color="#8fd175";ql.style.display="flex";bt.innerHTML=`<button class="btn be" style="flex:1;justify-content:center" onclick="openPwdModal('change')">✏️ تغيير كلمة المرور</button><button class="btn br" style="flex:1;justify-content:center" onclick="openPwdModal('disable')">🔓 تعطيل القفل</button>`;}else{st.innerText="معطّل 🔓";st.style.background="rgba(255,255,255,.08)";st.style.color="var(--mut)";ql.style.display="none";bt.innerHTML=`<button class="btn ba" style="width:100%;justify-content:center" onclick="openPwdModal('set')">🔒 تفعيل كلمة مرور للدخول</button>`;}}
+function applyTh(){const t=TH.find(x=>x.id===S.tid)||TH;const r=document.documentElement.style;r.setProperty("--bg",t.bg);r.setProperty("--card",t.c);r.setProperty("--in",t.i);r.setProperty("--acc",S.cacc||t.a);r.setProperty("--brd",t.b);document.getElementById("tname").innerText=S.cacc?"لون مخصص":t.n;}
+function openThemes(){document.getElementById("g-themes").innerHTML=TH.map(t=>`<button class="tbtn" onclick="S.tid='${t.id}';S.cacc='';sv();cm('m-themes')"><span style="width:18px;height:18px;border-radius:50%;background:${t.a};display:inline-block"></span><span>${t.n}</span></button>`).join("");om("m-themes");}
+function setCustomAcc(v){S.cacc=v;sv();}
+
+window.draw=function(){
+  applyTh();renderPwdSettings();
+  document.getElementById("t-net").innerText=S.tit.net;document.getElementById("t-cats").innerText=S.tit.cats;document.getElementById("t-tasks").innerText=S.tit.tasks;
+  const sp=S.exps.reduce((s,e)=>s+Number(e.a),0),rem=S.bud-sp;
+  document.getElementById("v-net").innerText=rem.toLocaleString()+" ر.س";
+  const cs=[{k:"housing",n:"السكن والإيجار",ic:"🏠",cl:"c1"},{k:"bills",n:"الفواتير والخدمات",ic:"⚡",cl:"c2"},{k:"transport",n:"المواصلات والوقود",ic:"🚗",cl:"c3"},{k:"food",n:"المطاعم والمقاهي",ic:"☕",cl:"c4"}];
+  document.getElementById("g-cats").innerHTML=cs.map(c=>{const v=S.exps.filter(e=>e.c===c.k).reduce((s,e)=>s+Number(e.a),0),pc=sp>0?Math.round(v/sp*100):0;return`<div class="cbox ${c.cl}"><div style="display:flex;justify-content:space-between"><span>${c.ic}</span><span style="font-size:11px;background:rgba(0,0,0,.25);padding:2px 7px;border-radius:8px">${pc}%</span></div><div><div style="font-size:12px">${c.n}</div><div style="font-size:16px;font-weight:800">${v.toLocaleString()} ر.س</div><div class="pbar"><div class="pfill" style="width:${pc}%"></div></div></div></div>`}).join("");
+  document.getElementById("g-tasks").innerHTML=S.tasks.length?S.tasks.map(t=>`<div class="titem"><div><div style="font-size:11px;color:#e2c57d;font-weight:700">🔔 ${t.w}</div><div style="font-size:13px;font-weight:700">${t.t}</div></div><div style="display:flex;gap:5px"><button class="btn be bs" onclick="editTask(${t.id})">تعديل</button><button class="btn br bs" onclick="delTask(${t.id})">حذف</button></div></div>`).join(""):"<p style='text-align:center;color:var(--mut);font-size:12px'>لا توجد مواعيد</p>";
+  document.getElementById("g-bands").innerHTML=S.bcats.map(b=>{const v=b.r?(S.exps.filter(e=>e.b===b.id).reduce((s,e)=>s+Number(e.a),0)||Math.max(0,rem)):S.exps.filter(e=>e.b===b.id).reduce((s,e)=>s+Number(e.a),0);return`<div class="bcard ${b.r?'res':''}"><div style="font-size:12px;color:var(--mut);font-weight:700">${b.ic} ${b.n}</div><div style="font-size:17px;font-weight:800;margin:6px 0">${v.toLocaleString()} ر.س</div><button class="bplus" onclick="openExp('${b.id}')">+</button></div>`}).join("");
+  document.getElementById("g-exps").innerHTML=S.exps.map(e=>{const bo=S.bcats.find(x=>x.id===e.b);return`<div class="erow"><div><h4 style="margin:0;font-size:14px">${e.n}</h4><small style="color:var(--mut)">${bo?bo.n:""} • ${e.d}</small></div><div style="display:flex;align-items:center;gap:6px"><strong style="direction:ltr">-${Number(e.a).toLocaleString()} ر.س</strong><button class="btn be bs" onclick="editExp(${e.id})">تعديل</button><button class="btn br bs" onclick="delExp(${e.id})">حذف</button></div></div>`}).join("");
+
+  let totalFor=0,totalOn=0;
+  const q=(document.getElementById("debt-search")?document.getElementById("debt-search").value.trim().toLowerCase():"");
+  const clrBtn=document.getElementById("clear-search");
+  if(clrBtn)clrBtn.style.display=q?"inline-flex":"none";
+
+  const sortedDebts=[...S.debts].sort((a,b)=>{if(!q)return 0;const am=a.n.toLowerCase().includes(q)?1:0,bm=b.n.toLowerCase().includes(q)?1:0;return bm-am;});
+  S.debts.forEach(d=>{const pd=(d.pays||[]).reduce((s,p)=>s+Number(p.a),0),remFor=Math.max(0,Number(d.tot||0)-pd),remOn=Math.max(0,Number(d.on||0));if(d.st!=="مدفوع"){totalFor+=remFor;totalOn+=remOn;}});
+  document.getElementById("v-dfor").innerText=totalFor.toLocaleString()+" ر.س";
+  document.getElementById("v-don").innerText=totalOn.toLocaleString()+" ر.س";
+
+  const vBtn=document.getElementById("btn-dview"),tblBox=document.getElementById("g-debts-tbl"),crdBox=document.getElementById("g-debts");
+  if(S.dview==="table"){
+    vBtn.innerText="🗂️ عرض بطاقات";tblBox.style.display="block";crdBox.style.display="none";
+    tblBox.innerHTML=`<table class="mtbl"><thead><tr><th>الاسم</th><th>المبلغ علي</th><th>المبلغ لي</th><th>الحالة</th><th>ملاحظات</th><th>إجراء</th></tr></thead><tbody>${sortedDebts.length?sortedDebts.map(d=>{const isMatch=q&&d.n.toLowerCase().includes(q),pd=(d.pays||[]).reduce((s,p)=>s+Number(p.a),0),remFor=Math.max(0,Number(d.tot||0)-pd),isPaid=(d.st==="مدفوع")||(Number(d.tot||0)>0&&remFor===0&&Number(d.on||0)===0),stTxt=isPaid?"مدفوع":"مستحق",stCls=isPaid?"st-paid":"st-due";return`<tr class="${isMatch?'hl-row':''}"><td style="font-weight:800">${d.n}</td><td style="color:#e88366;font-weight:700">${Number(d.on||0).toLocaleString()} ر.س</td><td style="color:#8fd175;font-weight:700">${remFor.toLocaleString()} ر.س</td><td><span class="st-badge ${stCls}">(${stTxt})</span></td><td style="color:var(--mut);font-size:11px;max-width:110px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${d.m||"-"}</td><td style="white-space:nowrap"><button class="btn be bs" style="padding:3px 6px" onclick="editDebt(${d.id})">✏️</button><button class="btn br bs" style="padding:3px 6px" onclick="delDebt(${d.id})">🗑️</button></td></tr>`;}).join(""):"<tr><td colspan='6' style='text-align:center;color:var(--mut);padding:16px'>لا توجد سجلات</td></tr>"}</tbody></table>`;
+  }else{
+    vBtn.innerText="📋 عرض جدول";tblBox.style.display="none";crdBox.style.display="block";
+    crdBox.innerHTML=sortedDebts.map(d=>{const isMatch=q&&d.n.toLowerCase().includes(q),pays=d.pays||[],pd=pays.reduce((s,p)=>s+Number(p.a),0),rm=Math.max(0,Number(d.tot||0)-pd),isPaid=(d.st==="مدفوع")||(Number(d.tot||0)>0&&rm===0&&Number(d.on||0)===0),lg=pays.length?`<div class="plog"><div style="font-weight:700;color:#e2c57d;margin-bottom:4px">الدفعات (${pays.length} من ${d.ins}):</div>${pays.map((p,i)=>`<div class="pitem"><div style="display:flex;justify-content:space-between"><span>دفعة ${i+1}: <b>${Number(p.a).toLocaleString()} ر.س</b> (${p.m})</span><span style="color:var(--mut);font-size:10px">${p.dt}</span></div>${p.det?`<div class="rbox">${p.det}</div>`:""}</div>`).join("")}</div>`:"";return`<div class="card ${isMatch?'hl-card':''}"><div style="display:flex;justify-content:space-between;align-items:center"><strong style="font-size:16px">👤 ${d.n}</strong><div style="display:flex;gap:5px;align-items:center"><span class="st-badge ${isPaid?'st-paid':'st-due'}">(${isPaid?'مدفوع':'مستحق'})</span><span style="font-size:11px;background:rgba(255,255,255,.08);padding:2px 9px;border-radius:10px">${d.m}</span></div></div><div class="dstats"><div><div style="font-size:11px;color:var(--mut)">المبلغ علي</div><b style="color:#e88366">${Number(d.on||0).toLocaleString()}</b></div><div><div style="font-size:11px;color:var(--mut)">المبلغ لي</div><b style="color:#8fd175">${rm.toLocaleString()}</b></div><div><div style="font-size:11px;color:var(--mut)">المسدد</div><div style="color:#e2c57d;font-weight:800">${pd.toLocaleString()} <button class="mplus" onclick="openPay(${d.id})">+</button></div></div></div><div style="display:flex;justify-content:space-between;font-size:11px;color:var(--mut);margin-bottom:8px"><span>الدفعات: ${pays.length}/${d.ins}</span><span>الاتفاق: ${d.ag}</span><span>السداد: ${d.du}</span></div>${lg}<div style="display:flex;justify-content:flex-end;gap:6px"><button class="btn ba bs" onclick="openPay(${d.id})">+ سداد</button><button class="btn be bs" onclick="editDebt(${d.id})">تعديل</button><button class="btn br bs" onclick="delDebt(${d.id})">حذف</button></div></div>`;}).join("");
+  }
+};
+function openTask(){document.getElementById("tid").value="";document.getElementById("twhen").value="";document.getElementById("ttitle").value="";om("m-task")}
+function editTask(id){const t=S.tasks.find(x=>x.id===id);if(!t)return;document.getElementById("tid").value=t.id;document.getElementById("twhen").value=t.w;document.getElementById("ttitle").value=t.t;om("m-task")}
+function saveTask(){const w=document.getElementById("twhen").value||"اليوم",t=document.getElementById("ttitle").value.trim();if(!t)return;const id=document.getElementById("tid").value;if(id){const i=S.tasks.findIndex(x=>x.id==id);if(i>=0)S.tasks[i]={id:Number(id),w,t}}else S.tasks.push({id:Date.now(),w,t});cm("m-task");sv()}
+function delTask(id){if(confirm("حذف؟")){S.tasks=S.tasks.filter(x=>x.id!==id);sv()}}
+function openExp(bid){document.getElementById("eband").innerHTML=S.bcats.map(b=>`<option value="${b.id}" ${b.id===bid?"selected":""}>${b.n}</option>`).join("");document.getElementById("eid").value="";document.getElementById("ename").value="";document.getElementById("eamt").value="";document.getElementById("edate").value=new Date().toISOString().split("T");om("m-exp")}
+function editExp(id){const e=S.exps.find(x=>x.id===id);if(!e)return;openExp(e.b);document.getElementById("eid").value=e.id;document.getElementById("ename").value=e.n;document.getElementById("eamt").value=e.a;document.getElementById("ecat").value=e.c;document.getElementById("edate").value=e.d}
+function saveExp(){const n=document.getElementById("ename").value.trim(),a=parseFloat(document.getElementById("eamt").value);if(!n||isNaN(a))return;const id=document.getElementById("eid").value,o={id:id?Number(id):Date.now(),n,a,b:document.getElementById("eband").value,c:document.getElementById("ecat").value,d:document.getElementById("edate").value};if(id){const i=S.exps.findIndex(x=>x.id==id);if(i>=0)S.exps[i]=o}else S.exps.unshift(o);cm("m-exp");sv()}
+function delExp(id){if(confirm("حذف؟")){S.exps=S.exps.filter(x=>x.id!==id);sv()}}
+function openDebt(){document.getElementById("did").value="";document.getElementById("dname").value="";document.getElementById("don").value="";document.getElementById("dfor").value="";document.getElementById("dstatus").value="مستحق";document.getElementById("dmeth").value="حوالة بنكية";document.getElementById("dinst").value="1";const td=new Date().toISOString().split("T");document.getElementById("dagree").value=td;document.getElementById("ddue").value=td;om("m-debt")}
+function editDebt(id){const d=S.debts.find(x=>x.id===id);if(!d)return;document.getElementById("did").value=d.id;document.getElementById("dname").value=d.n;document.getElementById("don").value=d.on||0;document.getElementById("dfor").value=d.tot||0;document.getElementById("dstatus").value=d.st||"مستحق";document.getElementById("dmeth").value=d.m;document.getElementById("dinst").value=d.ins;document.getElementById("dagree").value=d.ag;document.getElementById("ddue").value=d.du;om("m-debt")}
+function saveDebt(){const n=document.getElementById("dname").value.trim(),on=parseFloat(document.getElementById("don").value)||0,tot=parseFloat(document.getElementById("dfor").value)||0,st=document.getElementById("dstatus").value;if(!n)return;const id=document.getElementById("did").value,ex=id?S.debts.find(x=>x.id==id):null,o={id:id?Number(id):Date.now(),n,on,tot,st,m:document.getElementById("dmeth").value,ins:parseInt(document.getElementById("dinst").value)||1,ag:document.getElementById("dagree").value,du:document.getElementById("ddue").value,pays:ex?(ex.pays||[]):[]};if(id){const i=S.debts.findIndex(x=>x.id==id);if(i>=0)S.debts[i]=o}else S.debts.unshift(o);cm("m-debt");sv()}
+function delDebt(id){if(confirm("حذف؟")){S.debts=S.debts.filter(x=>x.id!==id);sv()}}
+function selPm(m,b){document.getElementById("pmval").value=m;document.querySelectorAll(".pmbtn").forEach(x=>x.classList.remove("act"));if(b)b.classList.add("act");const g=document.getElementById("pdetg"),l=document.getElementById("pdetl"),t=document.getElementById("pdett");if(m==="كاش"){g.style.display="none";t.value=""}else if(m==="حوالة بنكية"){g.style.display="block";l.innerText="الصق رسالة الحوالة هنا:";t.placeholder="نص رسالة الحوالة..."}else{g.style.display="block";l.innerText="توضيح المقابل (سلعة / مقاصة):";t.placeholder="اكتب تفاصيل السلعة..."}}
+function openPay(id){document.getElementById("pdid").value=id;document.getElementById("pamt").value="";document.getElementById("pdett").value="";selPm("كاش",document.getElementById("pmb1"));om("m-pay")}
+function confirmPay(){const id=Number(document.getElementById("pdid").value),a=parseFloat(document.getElementById("pamt").value);if(isNaN(a)||a<=0)return;const d=S.debts.find(x=>x.id===id);if(!d)return;if(!d.pays)d.pays=[];const nw=new Date();d.pays.push({a,m:document.getElementById("pmval").value,det:document.getElementById("pdett").value.trim(),dt:`${nw.toISOString().split("T")} | ${nw.toLocaleTimeString("ar-SA",{hour:"2-digit",minute:"2-digit"})}`});const pd=d.pays.reduce((s,p)=>s+Number(p.a),0);if(pd>=Number(d.tot||0)&&Number(d.on||0)===0)d.st="مدفوع";cm("m-pay");sv()}
+function openBandsCfg(){document.getElementById("g-bcfg").innerHTML=S.bcats.map((b,i)=>`<div style="display:flex;gap:6px;margin-bottom:8px"><input id="bi${i}" value="${b.ic}" style="width:48px;text-align:center;background:var(--in);border:1px solid var(--brd);color:#fff;border-radius:10px"><input id="bn${i}" value="${b.n}" style="flex:1;background:var(--in);border:1px solid var(--brd);color:#fff;padding:8px;border-radius:10px">${S.bcats.length>1?`<button class="btn br bs" onclick="S.bcats.splice(${i},1);openBandsCfg()">حذف</button>`:""}</div>`).join("");om("m-bcfg")}
+function addBcat(){S.bcats.forEach((b,i)=>{b.n=document.getElementById("bn"+i).value;b.ic=document.getElementById("bi"+i).value});S.bcats.push({id:"b"+Date.now(),n:"بند جديد",ic:"📁",r:0});openBandsCfg()}
+function saveBcfg(){S.bcats.forEach((b,i)=>{b.n=document.getElementById("bn"+i).value;b.ic=document.getElementById("bi"+i).value});cm("m-bcfg");sv()}
+function editTitles(){const a=prompt("عنوان المتبقي:",S.tit.net);if(a)S.tit.net=a;const b=prompt("عنوان الأقسام:",S.tit.cats);if(b)S.tit.cats=b;const c=prompt("عنوان المواعيد:",S.tit.tasks);if(c)S.tit.tasks=c;sv()}
+function setBudget(){const v=prompt("إجمالي الراتب / الميزانية:",S.bud);if(v&&!isNaN(v)){S.bud=parseFloat(v);sv()}}
+function resetDb(){if(confirm("إعادة الضبط؟")){localStorage.removeItem(window.K);location.reload()}}
+
+draw();
+checkLockOnBoot();
+</script>
+</body>
+</html>
